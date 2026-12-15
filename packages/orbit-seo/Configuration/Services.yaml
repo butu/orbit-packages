@@ -1,0 +1,12 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Butu\OrbitSeo\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/*/Dto/*'
+      - '../Classes/*/Event/*'
+      - '../Classes/NotFound/*'

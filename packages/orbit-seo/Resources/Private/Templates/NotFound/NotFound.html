@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:variable name="title" value="{f:translate(key: 'notFound.title', domain: 'orbit_seo.messages')}" />
+<f:page.title>{title}</f:page.title>
+<main class="not-found">
+    <h1>{title}</h1>
+    <p>{f:translate(key: 'notFound.text', domain: 'orbit_seo.messages')}</p>
+    <p><f:link.page pageUid="{site.rootPageId}">{f:translate(key: 'notFound.home', domain: 'orbit_seo.messages')}</f:link.page></p>
+</main>
+</html>

@@ -1,0 +1,11 @@
+includes:
+  - ../vendor/saschaegerer/phpstan-typo3/extension.neon
+
+parameters:
+  level: max
+  tmpDir: ../var/cache/phpstan
+  paths:
+    - ../packages
+    - .
+  excludePaths:
+    - ../packages/*/Tests/Fixtures/*

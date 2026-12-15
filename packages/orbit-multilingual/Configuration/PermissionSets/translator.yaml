@@ -1,0 +1,34 @@
+label: 'Orbit: Translator'
+
+modules:
+  web_layout: true
+  web_list: true
+
+resources:
+  pages:
+    permissions: ['read', 'write']
+    fields:
+      - title
+      - nav_title
+      - subtitle
+      - slug
+      - abstract
+      - description
+      - hidden
+      - sys_language_uid
+      - l10n_parent
+  tt_content:
+    permissions: ['read', 'write']
+    fields: '*'
+  sys_file_reference:
+    permissions: ['read', 'write']
+    fields:
+      - alternative
+      - title
+      - description
+  sys_file_metadata:
+    permissions: ['read', 'write']
+    fields:
+      - alternative
+      - title
+      - description

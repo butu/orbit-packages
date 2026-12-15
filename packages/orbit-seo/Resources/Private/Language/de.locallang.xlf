@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff
+    xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:orbit_seo/Resources/Private/Language/locallang.xlf">
+        <body>
+            <trans-unit id="notFound.title">
+                <source>Page not found</source>
+                <target>Seite nicht gefunden</target>
+            </trans-unit>
+            <trans-unit id="notFound.text">
+                <source>The page you are looking for does not exist or has moved.</source>
+                <target>Die gesuchte Seite gibt es nicht oder sie wurde verschoben.</target>
+            </trans-unit>
+            <trans-unit id="notFound.home">
+                <source>Go to the home page</source>
+                <target>Zur Startseite</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

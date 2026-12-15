@@ -1,0 +1,36 @@
+{
+    "name": "butu/orbit-multilingual",
+    "description": "Multilingual: language switch component, remembered language choice and switchable browser language detection",
+    "license": "GPL-2.0-or-later",
+    "type": "typo3-cms-extension",
+    "keywords": [
+        "typo3",
+        "language",
+        "multilingual"
+    ],
+    "require": {
+        "php": "^8.5",
+        "lochmueller/language-detection": "^6.1",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3"
+    },
+    "suggest": {
+        "b13/permission-sets": "Required for the permission set in Configuration/PermissionSets"
+    },
+    "autoload": {
+        "psr-4": {
+            "Butu\\OrbitMultilingual\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Butu\\OrbitMultilingual\\Tests\\": "Tests/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "orbit_multilingual"
+        }
+    }
+}

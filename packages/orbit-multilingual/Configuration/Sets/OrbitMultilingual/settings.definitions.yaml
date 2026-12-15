@@ -1,0 +1,17 @@
+categories:
+  orbitMultilingual:
+    label: 'Orbit Multilingual'
+
+settings:
+  orbitMultilingual.cookieName:
+    label: 'Cookie of the remembered language'
+    description: 'The language switch stores the chosen language in this cookie; the language detection prefers it. Letters, digits, - and _ only; other values fall back to orbit_lang.'
+    category: orbitMultilingual
+    type: string
+    default: 'orbit_lang'
+  orbitMultilingual.detection.enabled:
+    label: 'Redirect by browser language'
+    description: 'Redirects visitors of the site root to their (remembered or browser) language.'
+    category: orbitMultilingual
+    type: bool
+    default: true

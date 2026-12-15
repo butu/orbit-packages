@@ -1,0 +1,20 @@
+label: 'Orbit: SEO fields of pages'
+
+resources:
+  pages:
+    permissions: ['read', 'write']
+    fields:
+      - seo_title
+      - description
+      - no_index
+      - no_follow
+      - canonical_link
+      - sitemap_changefreq
+      - sitemap_priority
+      - og_title
+      - og_description
+      - og_image
+      - twitter_title
+      - twitter_description
+      - twitter_image
+      - twitter_card

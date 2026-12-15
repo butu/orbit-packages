@@ -1,0 +1,35 @@
+{
+    "name": "butu/orbit-seo",
+    "description": "SEO: robots.txt, 404 page, Open Graph and JSON-LD defaults, page title and anchor slugs",
+    "license": "GPL-2.0-or-later",
+    "type": "typo3-cms-extension",
+    "keywords": [
+        "typo3",
+        "seo"
+    ],
+    "require": {
+        "php": "^8.5",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3",
+        "typo3/cms-seo": "^14.3"
+    },
+    "suggest": {
+        "b13/permission-sets": "Required for the permission set in Configuration/PermissionSets"
+    },
+    "autoload": {
+        "psr-4": {
+            "Butu\\OrbitSeo\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Butu\\OrbitSeo\\Tests\\": "Tests/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "orbit_seo"
+        }
+    }
+}

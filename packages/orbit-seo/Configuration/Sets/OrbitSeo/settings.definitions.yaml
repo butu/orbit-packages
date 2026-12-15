@@ -1,0 +1,30 @@
+categories:
+  orbitSeo:
+    label: 'Orbit SEO'
+
+settings:
+  orbitSeo.defaultImage:
+    label: 'Default share image'
+    description: 'Absolute URL of the og:image for pages without their own image. Empty: no fallback.'
+    category: orbitSeo
+    type: string
+    default: ''
+  orbitSeo.twitterCard:
+    label: 'Default Twitter card'
+    category: orbitSeo
+    type: string
+    default: 'summary_large_image'
+    enum:
+      summary: 'Summary'
+      summary_large_image: 'Summary with large image'
+  orbitSeo.structuredData.enabled:
+    label: 'Render WebSite JSON-LD'
+    category: orbitSeo
+    type: bool
+    default: true
+  orbitSeo.anchors.beautify:
+    label: 'Readable content anchors'
+    description: 'Rewrites #c123 links to the header slug plus uid (#header-123). Content templates must render the id with the contentAnchor ViewHelper.'
+    category: orbitSeo
+    type: bool
+    default: false

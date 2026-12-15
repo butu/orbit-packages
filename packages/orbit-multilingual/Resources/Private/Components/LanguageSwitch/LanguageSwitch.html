@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="items" type="array" description="Items of the language-menu data processor" />
+<f:argument name="cookieName" type="string" description="Site setting orbitMultilingual.cookieName, so detection and switch use the same cookie" />
+<f:argument name="modifier" type="string" optional="{true}" default="" description="Adds the BEM modifier class lang-switch--{modifier}" />
+<f:asset.script identifier="orbitMultilingualLanguageSwitch" src="EXT:orbit_multilingual/Resources/Public/JavaScript/language-switch.js" defer="{true}" />
+<nav class="lang-switch{f:if(condition: modifier, then: ' lang-switch--{modifier}')}" aria-label="{f:translate(key: 'languageSwitch.label', domain: 'orbit_multilingual.messages')}" data-orbit-language-switch="" data-cookie-name="{cookieName}">
+    <f:for each="{items}" as="item" iteration="i">
+        <f:if condition="{item.available}">
+            <f:if condition="{item.active}">
+                <f:then><a class="lang-switch__link is-active" href="{item.link}" hreflang="{item.hreflang}" lang="{item.hreflang}" aria-current="true" title="{item.title}" data-lang="{item.twoLetterIsoCode}">{item.navigationTitle}</a></f:then>
+                <f:else><a class="lang-switch__link" href="{item.link}" hreflang="{item.hreflang}" lang="{item.hreflang}" title="{item.title}" data-lang="{item.twoLetterIsoCode}">{item.navigationTitle}</a></f:else>
+            </f:if>
+            <f:if condition="!{i.isLast}"><span class="lang-switch__sep" aria-hidden="true">/</span></f:if>
+        </f:if>
+    </f:for>
+</nav>
+</html>

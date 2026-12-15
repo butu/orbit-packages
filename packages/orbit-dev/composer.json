@@ -1,0 +1,26 @@
+{
+    "name": "butu/orbit-dev",
+    "description": "Orbit: development tools for TYPO3 14 projects",
+    "license": "GPL-2.0-or-later",
+    "type": "metapackage",
+    "keywords": [
+        "typo3",
+        "orbit",
+        "qa"
+    ],
+    "require": {
+        "php": "^8.5",
+        "a9f/typo3-fractor": "^1.1",
+        "deployer/deployer": "^8.0",
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.1",
+        "saschaegerer/phpstan-typo3": "^3.1",
+        "ssch/typo3-rector": "^3.18",
+        "typo3/cms-styleguide": "^14.3",
+        "typo3/coding-standards": "^0.9",
+        "typo3/testing-framework": "^9.7",
+        "webprofil/todos": "^1.1",
+        "webprofil/wp-quicklogin": "^1.0"
+    }
+}

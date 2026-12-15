@@ -1,0 +1,58 @@
+name: Install check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # butu/clean-backend is not on Packagist yet; orbit-live resolves it from a sibling checkout.
+      - uses: actions/checkout@v4
+        with:
+          repository: butu/clean-backend
+          path: var/clean-backend
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: intl, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+      - name: Create empty project
+        run: |
+          mkdir -p var/install-check
+          cat > var/install-check/composer.json <<'JSON'
+          {
+              "name": "butu/install-check",
+              "type": "project",
+              "repositories": [{"type": "path", "url": "../../packages/*"}, {"type": "path", "url": "../clean-backend", "options": {"versions": {"butu/clean-backend": "1.0.x-dev"}}}],
+              "minimum-stability": "dev",
+              "prefer-stable": true,
+              "config": {"allow-plugins": true}
+          }
+          JSON
+      - name: Require orbit-live and orbit-dev
+        working-directory: var/install-check
+        run: composer require --no-interaction --no-progress butu/orbit-live:@dev butu/orbit-dev:@dev
+      - name: TYPO3 setup on SQLite
+        working-directory: var/install-check
+        env:
+          TYPO3_SETUP_ADMIN_PASSWORD: Install-Check-1!
+        run: |
+          vendor/bin/typo3 setup --no-interaction --driver=sqlite --admin-username=admin \
+            --admin-email=admin@example.com --project-name=install-check --server-type=other --force
+          vendor/bin/typo3 cache:flush
+          vendor/bin/typo3 extension:list

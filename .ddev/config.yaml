@@ -1,0 +1,11 @@
+name: orbit-packages
+type: php
+docroot: ""
+php_version: "8.5"
+webserver_type: nginx-fpm
+xdebug_enabled: false
+composer_version: "2"
+# .localhost resolves without DNS or editing /etc/hosts.
+project_tld: localhost
+# Tooling only: functional tests run on SQLite, so no database container is needed.
+omit_containers: [db]

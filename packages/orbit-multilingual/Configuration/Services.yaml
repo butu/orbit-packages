@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Butu\OrbitMultilingual\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/*/Domain/*'
+      - '../Classes/*/Infrastructure/Site/*'

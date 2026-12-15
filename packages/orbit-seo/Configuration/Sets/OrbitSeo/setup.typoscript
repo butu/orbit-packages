@@ -1,0 +1,32 @@
+# A title set in a template (f:page.title) stays the most specific one.
+config.pageTitleProviders.orbitSeoPageMeta {
+  provider = Butu\OrbitSeo\Meta\Infrastructure\Frontend\PageMetaTitleProvider
+  before = seo, record
+  after = recordTitle
+}
+
+page.headerData.1700 = USER
+page.headerData.1700.userFunc = Butu\OrbitSeo\Meta\Infrastructure\Frontend\SiteMetaTags->render
+
+# "Page not found" page, rendered by NotFoundErrorHandler (typeNum must match its PAGE_TYPE).
+notFoundPage = PAGE
+notFoundPage {
+  typeNum = 1404
+
+  config {
+    disableCanonical = 1
+    disableHrefLang = 1
+    index_enable = 0
+  }
+
+  meta.robots = noindex, follow
+
+  includeCSS < page.includeCSS
+
+  10 = FLUIDTEMPLATE
+  10 {
+    templateName = NotFound
+    templateRootPaths.0 = EXT:orbit_seo/Resources/Private/Templates/NotFound/
+    dataProcessing.10 = site
+  }
+}

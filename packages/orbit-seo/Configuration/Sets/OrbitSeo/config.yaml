@@ -1,0 +1,4 @@
+name: butu/orbit-seo
+label: 'Orbit: SEO'
+dependencies:
+  - typo3/seo-sitemap
