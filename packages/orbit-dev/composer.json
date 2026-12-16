@@ -8,6 +8,11 @@
         "orbit",
         "qa"
     ],
+    "homepage": "https://github.com/butu/orbit-packages/tree/main/packages/orbit-dev",
+    "support": {
+        "issues": "https://github.com/butu/orbit-packages/issues",
+        "source": "https://github.com/butu/orbit-packages"
+    },
     "require": {
         "php": "^8.5",
         "a9f/typo3-fractor": "^1.1",

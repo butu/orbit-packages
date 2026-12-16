@@ -1,5 +1,8 @@
 # butu/orbit-multilingual
 
+> **Read-only split:** This repository is generated automatically from the monorepo
+> [butu/orbit-packages](https://github.com/butu/orbit-packages). Please open issues and pull requests there.
+
 Multilingual basics for TYPO3 14 sites of Orbit: a language switch as Fluid component, a remembered language
 choice (cookie) and a browser language redirect that can be switched off per site. Builds on
 `lochmueller/language-detection`.

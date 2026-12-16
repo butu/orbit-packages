@@ -7,6 +7,11 @@
         "typo3",
         "seo"
     ],
+    "homepage": "https://github.com/butu/orbit-packages/tree/main/packages/orbit-seo",
+    "support": {
+        "issues": "https://github.com/butu/orbit-packages/issues",
+        "source": "https://github.com/butu/orbit-packages"
+    },
     "require": {
         "php": "^8.5",
         "typo3/cms-core": "^14.3",

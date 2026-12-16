@@ -20,11 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # butu/clean-backend is not on Packagist yet; orbit-live resolves it from a sibling checkout.
-      - uses: actions/checkout@v4
-        with:
-          repository: butu/clean-backend
-          path: var/clean-backend
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
@@ -38,7 +33,7 @@ jobs:
           {
               "name": "butu/install-check",
               "type": "project",
-              "repositories": [{"type": "path", "url": "../../packages/*"}, {"type": "path", "url": "../clean-backend", "options": {"versions": {"butu/clean-backend": "1.0.x-dev"}}}],
+              "repositories": [{"type": "path", "url": "../../packages/*"}],
               "minimum-stability": "dev",
               "prefer-stable": true,
               "config": {"allow-plugins": true}

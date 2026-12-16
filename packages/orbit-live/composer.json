@@ -7,10 +7,15 @@
         "typo3",
         "orbit"
     ],
+    "homepage": "https://github.com/butu/orbit-packages/tree/main/packages/orbit-live",
+    "support": {
+        "issues": "https://github.com/butu/orbit-packages/issues",
+        "source": "https://github.com/butu/orbit-packages"
+    },
     "require": {
         "php": "^8.5",
         "b13/permission-sets": "^1.1",
-        "butu/clean-backend": "^1.0",
+        "butu/clean-backend": "^0.1",
         "friendsoftypo3/content-blocks": "^2.4",
         "helhum/dotenv-connector": "^3.2",
         "helhum/typo3-console": "^9.0",

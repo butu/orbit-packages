@@ -1,0 +1,21 @@
+name: Close pull request
+
+# Read-only split of butu/orbit-packages: pull requests belong to the monorepo.
+# pull_request_target gives a write token for fork PRs; no PR code is checked out.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close with pointer to the monorepo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR_URL" --comment "Thanks for your contribution! This repository is a read-only split of the Orbit monorepo. Please open your pull request at https://github.com/butu/orbit-packages instead."

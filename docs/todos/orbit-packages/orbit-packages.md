@@ -40,7 +40,7 @@ orbit-packages/
 │   ├── orbit-seo/            typo3-cms-extension
 │   └── orbit-multilingual/   typo3-cms-extension
 ├── Build/                    QA-Konfiguration (phpstan, cs-fixer, rector, fractor, phpunit)
-├── .github/workflows/        ci.yml, install-check.yml, später split.yml
+├── .github/workflows/        ci.yml, install-check.yml, split.yml
 ├── composer.json             Root nur für Entwicklung, nicht veröffentlicht
 └── README.md                 Paketübersicht, Release-Prozess
 ```
@@ -104,7 +104,9 @@ der 404-Seite) gewinnt. Anker-Verschönerung ist standardmäßig aus (`orbitSeo.
 (Default `orbit_lang`) und `orbitMultilingual.detection.enabled` (Default an). Der Sprachumschalter ist eine
 Fluid-Komponente, das Cookie setzt ein kleines ES-Modul per `f:asset.script`, ohne Inline-JavaScript.
 
-**Monorepo-Split:** `danharrin/monorepo-split-github-action` (gepflegter Fork, v2.4.5).
+**Monorepo-Split:** `git subtree split` im Workflow statt `danharrin/monorepo-split-github-action`: die Action kopiert
+nur den aktuellen Stand und committet ihn (keine Ordner-Historie), `git subtree` erhält die Historie pro Paket und
+liefert stabile SHAs. Version: `0.1.0` für alle Pakete (SemVer, unter 1.0 Breaking Changes erlaubt).
 
 ## 6. Datenmodell & DTOs
 
@@ -136,10 +138,13 @@ Produkt-Repos).
 - [x] **P6 Review-Befunde einarbeiten** (Review vom 15.12.2026: Anker mit Sprach-Overlay und `-<uid>`, Wiring-Tests, Cookie nur für Site-Sprachen, Cookie-Name validiert, README-Hinweise, `suggest`, CI-Concurrency)
 - [ ] **P7 Release** (erst wenn Benjamin zufrieden ist)
   - [ ] GitHub-Repo `butu/orbit-packages` anlegen, erster Commit, CI und Install-Check grün auf GitHub
-  - [ ] `.github/workflows/split.yml`, schreibgeschützte Repos `butu/orbit-<name>`
-  - [ ] Beitragsweg: `CONTRIBUTING.md`, PR- und Issue-Vorlagen im Monorepo. In den Split-Repos README-Hinweis, Issues aus, Action schließt eingehende PRs mit Verweis aufs Monorepo. `support.issues` und `support.source` jedes Pakets zeigen aufs Monorepo
-  - [ ] Packagist-Registrierung der vier Pakete (macht Benjamin), `CHANGELOG.md`, Tag `1.0.0`, `renovate.json`
-  - [ ] Voraussetzung: `butu/clean-backend` ist öffentlich und 1.0.0 auf Packagist, Path-Repo und zweiter Checkout im Install-Check entfernt (bis dahin scheitert der Checkout mit dem Standard-`GITHUB_TOKEN`, sobald das Repo privat ist)
+  - [x] `.github/workflows/split.yml` (Push auf `main` und Tags, Historie per `git subtree split`, Secret `SPLIT_TOKEN`)
+  - [ ] Schreibgeschützte Repos `butu/orbit-<name>` anlegen, Secret `SPLIT_TOKEN` setzen, erster Split grün (macht Benjamin)
+  - [x] Beitragsweg: `CONTRIBUTING.md`, PR- und Issue-Vorlagen im Monorepo. In den Split-Repos README-Hinweis und Workflow `close-pull-request.yml`, der eingehende PRs mit Verweis aufs Monorepo schließt. `support.issues`, `support.source` und `homepage` jedes Pakets zeigen aufs Monorepo
+  - [ ] Issues in den Split-Repos abschalten (GitHub-Einstellung, macht Benjamin)
+  - [x] `CHANGELOG.md` mit 0.1.0, `orbit-live` verlangt `butu/clean-backend ^0.1`
+  - [ ] Packagist-Registrierung der vier Pakete (macht Benjamin), Tag `0.1.0`, `renovate.json`
+  - [x] Path-Repo und zweiter Checkout im Install-Check entfernt; erst pushen, wenn `butu/clean-backend` 0.1.0 auf Packagist liegt
   - [ ] Smoke: `composer require butu/orbit-live butu/orbit-dev` in einem leeren Ordner ohne `repositories`-Eintrag
 - [ ] **P8 astrob2.at umstellen** (nach Release)
   - [ ] `webprofil/*` und lokale Pakete durch `butu/orbit-*`, `butu/clean-backend`, `butu/record-widgets` ersetzen, lokales `packages/record_widgets` und SEO-/Sprach-Code aus `packages/astrob2` entfernen

@@ -1,0 +1,27 @@
+name: Wunsch
+description: Idee oder Verbesserung für ein Orbit-Paket.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Paket
+      options:
+        - orbit-live
+        - orbit-dev
+        - orbit-seo
+        - orbit-multilingual
+        - Monorepo (CI, QA, Doku)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Welches Problem löst der Wunsch?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Vorschlag

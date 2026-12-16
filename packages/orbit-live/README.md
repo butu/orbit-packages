@@ -1,5 +1,8 @@
 # butu/orbit-live
 
+> **Schreibgeschützter Split:** Dieses Repository wird automatisch aus dem Monorepo
+> [butu/orbit-packages](https://github.com/butu/orbit-packages) erzeugt. Issues und Pull Requests bitte dort einreichen.
+
 Metapaket mit der Produktionsbasis für TYPO3-14-Projekte von Orbit.
 
 ## Installation
@@ -22,6 +25,3 @@ composer require butu/orbit-live
 
 Regel: Nur Pakete, die praktisch jedes Projekt braucht. Constraints mit `^`, keine exakten Versionen.
 Optionale Funktionen kommen als eigene Extensions (`butu/orbit-seo`, `butu/orbit-multilingual`, …).
-
-`butu/clean-backend` ist noch nicht auf Packagist. Bis dahin braucht das Projekt ein Path-Repository auf einen
-lokalen Checkout, z. B. `{"type": "path", "url": "../clean-backend"}`.

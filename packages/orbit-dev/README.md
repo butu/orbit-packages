@@ -1,5 +1,8 @@
 # butu/orbit-dev
 
+> **Schreibgeschützter Split:** Dieses Repository wird automatisch aus dem Monorepo
+> [butu/orbit-packages](https://github.com/butu/orbit-packages) erzeugt. Issues und Pull Requests bitte dort einreichen.
+
 Metapaket mit den Entwicklungswerkzeugen für TYPO3-14-Projekte von Orbit.
 
 ## Installation

@@ -1,5 +1,8 @@
 # butu/orbit-seo
 
+> **Read-only split:** This repository is generated automatically from the monorepo
+> [butu/orbit-packages](https://github.com/butu/orbit-packages). Please open issues and pull requests there.
+
 SEO basics for TYPO3 14 sites of TYPO3 Orbit: `robots.txt`, a 404 page with `noindex`, Open Graph, Twitter and
 JSON-LD defaults, a page title hook for projects and optional readable content anchors. Builds on `typo3/cms-seo`.
 

@@ -1,0 +1,47 @@
+name: Split
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+
+# Queue instead of cancel: an aborted split would leave a read-only repo behind the monorepo.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  split:
+    if: github.repository == 'butu/orbit-packages'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [orbit-live, orbit-dev, orbit-seo, orbit-multilingual]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # The default token must not shadow SPLIT_TOKEN when pushing to the split repos.
+          persist-credentials: false
+      # git subtree keeps the folder history and yields the same commit SHAs on every run,
+      # so each push to a split repo is a fast-forward.
+      - name: Split packages/${{ matrix.package }}
+        id: split
+        run: echo "sha=$(git subtree split --prefix="packages/${{ matrix.package }}" HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Push to butu/${{ matrix.package }}
+        env:
+          SPLIT_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+          SHA: ${{ steps.split.outputs.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          remote="https://x-access-token:${SPLIT_TOKEN}@github.com/butu/${{ matrix.package }}.git"
+          if [ "$REF_TYPE" = "tag" ]; then
+            git push "$remote" "${SHA}:refs/tags/${REF_NAME}"
+          else
+            git push "$remote" "${SHA}:refs/heads/main"
+          fi

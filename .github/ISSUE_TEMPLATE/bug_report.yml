@@ -1,0 +1,36 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie beschrieben.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Paket
+      options:
+        - orbit-live
+        - orbit-dev
+        - orbit-seo
+        - orbit-multilingual
+        - Monorepo (CI, QA, Doku)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versionen
+      description: Paketversion, TYPO3- und PHP-Version
+      placeholder: butu/orbit-seo 0.1.0, TYPO3 14.3.0, PHP 8.5
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartet und tatsächlich
+    validations:
+      required: true

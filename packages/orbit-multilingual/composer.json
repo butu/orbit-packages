@@ -8,6 +8,11 @@
         "language",
         "multilingual"
     ],
+    "homepage": "https://github.com/butu/orbit-packages/tree/main/packages/orbit-multilingual",
+    "support": {
+        "issues": "https://github.com/butu/orbit-packages/issues",
+        "source": "https://github.com/butu/orbit-packages"
+    },
     "require": {
         "php": "^8.5",
         "lochmueller/language-detection": "^6.1",
