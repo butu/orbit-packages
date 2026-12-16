@@ -1,9 +1,9 @@
 # butu/orbit-dev
 
-> **Schreibgeschützter Split:** Dieses Repository wird automatisch aus dem Monorepo
-> [butu/orbit-packages](https://github.com/butu/orbit-packages) erzeugt. Issues und Pull Requests bitte dort einreichen.
+> **Read-only split:** this repository is generated automatically from the monorepo
+> [butu/orbit-packages](https://github.com/butu/orbit-packages). Please file issues and pull requests there.
 
-Metapaket mit den Entwicklungswerkzeugen für TYPO3-14-Projekte von Orbit.
+Metapackage with the development tools for Orbit's TYPO3 14 projects.
 
 ## Installation
 
@@ -11,30 +11,30 @@ Metapaket mit den Entwicklungswerkzeugen für TYPO3-14-Projekte von Orbit.
 composer require --dev butu/orbit-dev
 ```
 
-Zusammen mit `butu/orbit-live` in einem Schritt installieren, damit Composer die gemeinsamen Abhängigkeiten
-(z. B. `symfony/string` für Rector) passend auflöst:
+Install it together with `butu/orbit-live` in one step so Composer resolves the shared dependencies
+(e.g. `symfony/string` for Rector) consistently:
 
 ```bash
 composer require butu/orbit-live && composer require --dev butu/orbit-dev -W
 ```
 
-## Inhalt
+## Content
 
-| Paket | Zweck |
+| Package | Purpose |
 |---|---|
-| `phpstan/phpstan`, `saschaegerer/phpstan-typo3` | Statische Analyse |
-| `friendsofphp/php-cs-fixer`, `typo3/coding-standards` | Code-Stil |
-| `ssch/typo3-rector`, `a9f/typo3-fractor` | Automatische Upgrades für PHP, TypoScript, XML |
-| `phpunit/phpunit`, `typo3/testing-framework` | Unit- und Functional-Tests |
+| `phpstan/phpstan`, `saschaegerer/phpstan-typo3` | Static analysis |
+| `friendsofphp/php-cs-fixer`, `typo3/coding-standards` | Code style |
+| `ssch/typo3-rector`, `a9f/typo3-fractor` | Automatic upgrades for PHP, TypoScript, XML |
+| `phpunit/phpunit`, `typo3/testing-framework` | Unit and functional tests |
 | `deployer/deployer` | Deployment (`recipe/typo3.php`) |
-| `webprofil/wp-quicklogin` | Login ohne Passwort im Development-Kontext |
-| `webprofil/todos` | Dateibasierte Todos unter `docs/todos/` |
-| `typo3/cms-styleguide` | Referenz-Datensätze und Backend-Styleguide |
+| `webprofil/wp-quicklogin` | Login without password in the development context |
+| `webprofil/todos` | File-based todos under `docs/todos/` |
+| `typo3/cms-styleguide` | Reference records and backend styleguide |
 
-## Geprüft und nicht aufgenommen
+## Checked and not included
 
-| Paket | Grund | Stand |
+| Package | Reason | As of |
 |---|---|---|
-| `ichhabrecht/filefill` | Neueste Version 5.0.0 verlangt `typo3/cms-core ^13.4`, keine Version für 14.3 | 15.12.2026 |
+| `ichhabrecht/filefill` | Latest version 5.0.0 requires `typo3/cms-core ^13.4`, no version for 14.3 | 2026-12-15 |
 
-`filefill` bei Bedarf nachrüsten, sobald eine v14-fähige Version erscheint.
+Add `filefill` when needed once a v14-compatible version is released.

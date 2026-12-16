@@ -1,60 +1,60 @@
 # Orbit Packages
 
-Monorepo für Orbit, meine persönliche, meinungsstarke Basis für TYPO3-Projekte: zwei Metapakete als Fundament jedes
-Orbit-Projekts und optionale TYPO3-Extensions. Zielplattform ist TYPO3 14.3 mit PHP 8.5. Lizenz: GPL-2.0-or-later.
+Monorepo for Orbit, my personal, opinionated base for TYPO3 projects: two metapackages as the foundation of every
+Orbit project and optional TYPO3 extensions. Target platform is TYPO3 14.3 with PHP 8.5. License: GPL-2.0-or-later.
 
-**Öffentlich, aber ohne Support:** Der Code ist offen einsehbar und nutzbar, Issues und Wünsche werden nicht
-garantiert bearbeitet.
+**Public, but without support:** the code is open to read and use; issues and requests are not
+guaranteed to be handled.
 
-## Pakete
+## Packages
 
-Alle Pakete liegen auf Packagist und werden zusammen mit einer Version getaggt (SemVer, unter 1.0 sind Breaking
-Changes in Minor-Versionen möglich).
+All packages are on Packagist and are tagged together with one version (SemVer; below 1.0 breaking
+changes are possible in minor versions).
 
-| Paket | Typ | Inhalt | Split-Repo |
+| Package | Type | Content | Split repo |
 |---|---|---|---|
-| `butu/orbit-live` | `metapackage` | TYPO3-Core minimal, Content Blocks, typo3-console, dotenv-connector, permission-sets, Clean Backend | [butu/orbit-live](https://github.com/butu/orbit-live) |
-| `butu/orbit-dev` | `metapackage` | PHPStan, CS-Fixer, Rector, Fractor, PHPUnit, testing-framework, Deployer, Dev-Helfer | [butu/orbit-dev](https://github.com/butu/orbit-dev) |
-| `butu/orbit-seo` | `typo3-cms-extension` | robots.txt, 404, OG/JSON-LD, Seitentitel, Slugs | [butu/orbit-seo](https://github.com/butu/orbit-seo) |
-| `butu/orbit-multilingual` | `typo3-cms-extension` | Sprachumschalter, gemerkte Sprachwahl, Erkennung abschaltbar | [butu/orbit-multilingual](https://github.com/butu/orbit-multilingual) |
+| `butu/orbit-live` | `metapackage` | Minimal TYPO3 core, Content Blocks, typo3-console, dotenv-connector, permission-sets, Clean Backend | [butu/orbit-live](https://github.com/butu/orbit-live) |
+| `butu/orbit-dev` | `metapackage` | PHPStan, CS-Fixer, Rector, Fractor, PHPUnit, testing-framework, Deployer, dev helpers | [butu/orbit-dev](https://github.com/butu/orbit-dev) |
+| `butu/orbit-seo` | `typo3-cms-extension` | robots.txt, 404, OG/JSON-LD, page title, slugs | [butu/orbit-seo](https://github.com/butu/orbit-seo) |
+| `butu/orbit-multilingual` | `typo3-cms-extension` | Language switcher, remembered language choice, detection can be switched off | [butu/orbit-multilingual](https://github.com/butu/orbit-multilingual) |
 
-## Externe Produkte
+## External products
 
-Diese Extensions sind eigenständige Produkte mit eigenem Repository und werden von Orbit nur genutzt:
+These extensions are standalone products with their own repository; Orbit only uses them:
 
-| Paket | Inhalt | Nutzung in Orbit |
+| Package | Content | Use in Orbit |
 |---|---|---|
-| `butu/clean-backend` | Aufgeräumtes Backend, Branding | Abhängigkeit von `butu/orbit-live` |
-| `butu/record-widgets` | Dashboard-Widgets für die letzten Datensätze | optional pro Projekt |
+| `butu/clean-backend` | Tidied-up backend, branding | Dependency of `butu/orbit-live` |
+| `butu/record-widgets` | Dashboard widgets for the latest records | optional per project |
 
-## Entwicklung
+## Development
 
-Die Werkzeuge laufen in DDEV (PHP 8.5, ohne Datenbank-Container; Functional-Tests nutzen SQLite).
+The tools run in DDEV (PHP 8.5, without a database container; functional tests use SQLite).
 
 ```bash
 ddev start
 ddev composer install --no-interaction
-ddev composer qa        # CS-Fixer, PHPStan (level max), Rector und Fractor im Dry-Run
-ddev composer qa:fix    # Rector, Fractor und CS-Fixer anwenden
-ddev composer test      # Unit- und Functional-Tests
+ddev composer qa        # CS-Fixer, PHPStan (level max), Rector and Fractor in dry-run
+ddev composer qa:fix    # apply Rector, Fractor and CS-Fixer
+ddev composer test      # unit and functional tests
 ```
 
-Die QA-Konfiguration liegt unter `Build/`. Die Root-`composer.json` dient nur der Entwicklung und wird nicht
-veröffentlicht. CI (`.github/workflows/ci.yml`) prüft bei jedem Push und Pull Request: `composer validate`,
-`composer audit`, gitleaks, `composer qa` und `composer test`. Der Install-Check
-(`.github/workflows/install-check.yml`) installiert `butu/orbit-live` und `butu/orbit-dev` in ein leeres Projekt
-und richtet TYPO3 auf SQLite ein.
+The QA configuration lives under `Build/`. The root `composer.json` is for development only and is not
+published. CI (`.github/workflows/ci.yml`) checks on every push and pull request: `composer validate`,
+`composer audit`, gitleaks, `composer qa` and `composer test`. The install check
+(`.github/workflows/install-check.yml`) installs `butu/orbit-live` and `butu/orbit-dev` into an empty project
+and sets up TYPO3 on SQLite.
 
-## Mitmachen
+## Contributing
 
-Issues und Pull Requests nur in diesem Monorepo, die Split-Repos sind schreibgeschützt. Details in
-[CONTRIBUTING.md](CONTRIBUTING.md), Änderungen in [CHANGELOG.md](CHANGELOG.md).
+Issues and pull requests only in this monorepo; the split repos are read-only. Details in
+[CONTRIBUTING.md](CONTRIBUTING.md), changes in [CHANGELOG.md](CHANGELOG.md).
 
 ## Release
 
-`.github/workflows/split.yml` spiegelt bei jedem Push auf `main` und bei jedem Tag jedes Paketverzeichnis samt
-Historie (`git subtree split`) in sein schreibgeschütztes Split-Repo `butu/<paket>`; Packagist liest die Split-Repos.
-Der Workflow braucht das Secret `SPLIT_TOKEN` (fine-grained PAT mit Contents: write auf die vier Split-Repos).
+On every push to `main` and on every tag, `.github/workflows/split.yml` mirrors each package directory including its
+history (`git subtree split`) into its read-only split repo `butu/<package>`; Packagist reads the split repos.
+The workflow needs the secret `SPLIT_TOKEN` (fine-grained PAT with Contents: write on the four split repos).
 
-Ablauf: Eintrag in `CHANGELOG.md`, Commit auf `main`, dann Tag ohne `v`-Präfix (z. B. `0.1.0`) pushen. Der Split
-setzt denselben Tag in allen vier Split-Repos.
+Process: entry in `CHANGELOG.md`, commit on `main`, then push a tag without `v` prefix (e.g. `0.1.0`). The split
+sets the same tag in all four split repos.

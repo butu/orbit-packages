@@ -1,36 +1,36 @@
-name: Fehler melden
-description: Etwas funktioniert nicht wie beschrieben.
+name: Bug report
+description: Something does not work as described.
 labels: [bug]
 body:
   - type: dropdown
     id: package
     attributes:
-      label: Paket
+      label: Package
       options:
         - orbit-live
         - orbit-dev
         - orbit-seo
         - orbit-multilingual
-        - Monorepo (CI, QA, Doku)
+        - Monorepo (CI, QA, docs)
     validations:
       required: true
   - type: input
     id: versions
     attributes:
-      label: Versionen
-      description: Paketversion, TYPO3- und PHP-Version
+      label: Versions
+      description: Package version, TYPO3 and PHP version
       placeholder: butu/orbit-seo 0.1.0, TYPO3 14.3.0, PHP 8.5
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Schritte zum Nachstellen
+      label: Steps to reproduce
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Erwartet und tatsächlich
+      label: Expected and actual behavior
     validations:
       required: true

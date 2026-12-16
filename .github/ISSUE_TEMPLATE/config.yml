@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Clean Backend
     url: https://github.com/butu/clean-backend/issues
-    about: Issues zum Backend-Theme bitte im eigenen Repo.
+    about: Please file issues about the backend theme in its own repo.
   - name: Record Widgets
     url: https://github.com/butu/record-widgets/issues
-    about: Issues zu den Dashboard-Widgets bitte im eigenen Repo.
+    about: Please file issues about the dashboard widgets in their own repo.

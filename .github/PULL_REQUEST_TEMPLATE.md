@@ -1,11 +1,11 @@
-## Paket
+## Package
 
-<!-- orbit-live, orbit-dev, orbit-seo, orbit-multilingual oder Monorepo -->
+<!-- orbit-live, orbit-dev, orbit-seo, orbit-multilingual or monorepo -->
 
-## Was und warum
+## What and why
 
-## Prüfung
+## Checks
 
-- [ ] `composer qa` grün
-- [ ] `composer test` grün
-- [ ] Eintrag in `CHANGELOG.md` unter `[Unreleased]` (falls sichtbar für Nutzer)
+- [ ] `composer qa` green
+- [ ] `composer test` green
+- [ ] Entry in `CHANGELOG.md` under `[Unreleased]` (if visible to users)

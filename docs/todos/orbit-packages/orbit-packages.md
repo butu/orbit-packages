@@ -1,5 +1,5 @@
 ---
-title: "Orbit-Pakete – Monorepo mit Metapaketen und Extensions"
+title: "Orbit packages – monorepo with metapackages and extensions"
 status: "open"
 type: "feature"
 priority: "high"
@@ -10,76 +10,76 @@ completed_at: null
 ticket_url: null
 ---
 
-# Orbit-Pakete – Monorepo mit Metapaketen und Extensions
+# Orbit packages – monorepo with metapackages and extensions
 
-Teil von Orbit, Benjamins persönlicher, opinionated TYPO3-Basis (Umbrella-Spec
-`~/Projekte/orbit/docs/todos/orbit/orbit.md`). Leitprinzipien und Grundsatzentscheidungen (E1–E15) stehen dort und
-gelten hier. Die Produkt-Extensions `butu/clean-backend` und `butu/record-widgets` haben eigene Repos und Specs.
+Part of Orbit, Benjamin's personal, opinionated TYPO3 base (umbrella spec
+`~/Projekte/orbit/docs/todos/orbit/orbit.md`). Guiding principles and fundamental decisions (E1–E15) are listed there and
+apply here. The product extensions `butu/clean-backend` and `butu/record-widgets` have their own repos and specs.
 
-Verbindliche Referenzen: Skill `coding-conventions`, Skill `php-architecture`, Skill `typo3-modern-code`,
-Architektur-Kanon `~/knowledge/wiki/development/architecture/agent-brief.md`.
+Binding references: skill `coding-conventions`, skill `php-architecture`, skill `typo3-modern-code`,
+architecture canon `~/knowledge/wiki/development/architecture/agent-brief.md`.
 
-## 1. Kontext
+## 1. Context
 
-Die Pakete liefern das, was jedes Orbit-Projekt gemeinsam nutzt und über Composer aktualisiert. Ziel-Repo:
-`github.com/butu/orbit-packages` (neu, öffentlich, im README als „personal, opinionated, no support“ gekennzeichnet).
-Nur die aktuelle TYPO3-Version wird unterstützt, Breaking Changes sind erlaubt.
+The packages deliver what every Orbit project shares and updates via Composer. Target repo:
+`github.com/butu/orbit-packages` (new, public, marked "personal, opinionated, no support" in the README).
+Only the current TYPO3 version is supported, breaking changes are allowed.
 
-## 2. Zielbild
+## 2. Target picture
 
-Ein Monorepo mit vier Paketen unter `packages/`. Ein Tag im Monorepo veröffentlicht alle Pakete über Split-Repos auf
-Packagist. Ein Projekt installiert `butu/orbit-live` und `butu/orbit-dev` (in einem `composer require`) und nimmt
-optionale Extensions einzeln dazu. Jede Extension aktiviert man über ihr Site Set und bekommt ihr Permission Set
-automatisch zur Auswahl.
+A monorepo with four packages under `packages/`. A tag in the monorepo publishes all packages via split repos on
+Packagist. A project installs `butu/orbit-live` and `butu/orbit-dev` (in one `composer require`) and adds
+optional extensions individually. Each extension is activated via its site set, and its permission set becomes
+available for selection automatically.
 
 ```
 orbit-packages/
 ├── packages/
-│   ├── orbit-live/           metapackage (bringt butu/clean-backend mit)
+│   ├── orbit-live/           metapackage (brings butu/clean-backend)
 │   ├── orbit-dev/            metapackage
 │   ├── orbit-seo/            typo3-cms-extension
 │   └── orbit-multilingual/   typo3-cms-extension
-├── Build/                    QA-Konfiguration (phpstan, cs-fixer, rector, fractor, phpunit)
+├── Build/                    QA configuration (phpstan, cs-fixer, rector, fractor, phpunit)
 ├── .github/workflows/        ci.yml, install-check.yml, split.yml
-├── composer.json             Root nur für Entwicklung, nicht veröffentlicht
-└── README.md                 Paketübersicht, Release-Prozess
+├── composer.json             root for development only, not published
+└── README.md                 package overview, release process
 ```
 
-## 3. Scope / Out of Scope
+## 3. Scope / out of scope
 
-**Scope:** Monorepo-Gerüst mit QA und CI, zwei Metapakete, zwei Extensions, Split und Packagist-Anbindung,
-Beitragsweg für Pull Requests, Umstellung von astrob2.at.
+**Scope:** monorepo skeleton with QA and CI, two metapackages, two extensions, split and Packagist connection,
+contribution path for pull requests, migration of astrob2.at.
 
-**Out of Scope:** Produkt-Extensions (eigene Repos), TER, v13-Unterstützung, framework-freie `library`-Pakete (E5),
-alles aus „Out of Scope (v1)“ der Umbrella-Spec.
+**Out of scope:** product extensions (own repos), TER, v13 support, framework-free `library` packages (E5),
+everything from "Out of scope (v1)" of the umbrella spec.
 
-## 4. Reuse-Analyse
+## 4. Reuse analysis
 
-| Baustein | Quelle | Wiederverwendung | Score |
+| Building block | Source | Reuse | Score |
 |---|---|---|---|
-| robots.txt-Middleware mit Test | `astrob2.at/packages/astrob2/Classes/Seo/RobotsTxtMiddleware.php` | Übernahme, Projektbezug entfernt | hoch |
-| 404-Handler | `astrob2.at/packages/astrob2/Classes/Seo/NotFoundErrorHandler.php` | Übernahme | hoch |
-| OG/JSON-LD/Meta | `astrob2.at/.../Classes/Seo/{OpenGraphDefaults,StructuredData,SiteMetaTags}.php` | Übernahme, Kopplung an `PhotoRepository` durch `CollectPageMetaEvent` ersetzt | mittel |
-| Seitentitel, Anker-Verschönerung | `~/Projekte/boilerplate/packages/wp-seo` | Nur die Idee, neu gebaut ohne `$GLOBALS['TSFE']` und `makeInstance` | niedrig (Code veraltet, Konzept bewährt) |
-| Sprachwahl per Cookie | `astrob2.at/.../Classes/Localization/*`, `LanguageSwitch.html` | Übernahme, Cookie-Name und Erkennung per Setting | hoch |
-| Permission-Set-Format | `~/Projekte/bg-halde.ch/config/permission-sets/*.yaml` | Format übernommen | hoch |
-| QA-Konfiguration | `boilerplate/{fractor,rector}.php`, `build/.php-cs-fixer.php` | Vorlage, auf v14 und PHP 8.5 aktualisiert | mittel |
-| Metapaket-Idee | `webprofil/live`, `webprofil/dev` | Konzept, eigener Inhalt | mittel |
+| robots.txt middleware with test | `astrob2.at/packages/astrob2/Classes/Seo/RobotsTxtMiddleware.php` | Adopted, project specifics removed | high |
+| 404 handler | `astrob2.at/packages/astrob2/Classes/Seo/NotFoundErrorHandler.php` | Adopted | high |
+| OG/JSON-LD/meta | `astrob2.at/.../Classes/Seo/{OpenGraphDefaults,StructuredData,SiteMetaTags}.php` | Adopted, coupling to `PhotoRepository` replaced by `CollectPageMetaEvent` | medium |
+| Page title, anchor beautification | `~/Projekte/boilerplate/packages/wp-seo` | Idea only, rebuilt without `$GLOBALS['TSFE']` and `makeInstance` | low (code outdated, concept proven) |
+| Language choice via cookie | `astrob2.at/.../Classes/Localization/*`, `LanguageSwitch.html` | Adopted, cookie name and detection via setting | high |
+| Permission set format | `~/Projekte/bg-halde.ch/config/permission-sets/*.yaml` | Format adopted | high |
+| QA configuration | `boilerplate/{fractor,rector}.php`, `build/.php-cs-fixer.php` | Template, updated to v14 and PHP 8.5 | medium |
+| Metapackage idea | `webprofil/live`, `webprofil/dev` | Concept, own content | medium |
 
-## 5. Architektur-Entscheidungen
+## 5. Architecture decisions
 
-**Versions-Gegencheck TYPO3 14.3 (Stand 15.12.2026, Core 14.3.14):**
+**Version cross-check TYPO3 14.3 (as of 2026-12-15, core 14.3.14):**
 
-| Thema | Ergebnis | Konsequenz |
+| Topic | Result | Consequence |
 |---|---|---|
-| `ext_emconf.php` | Seit 14.2 deprecated (Deprecation #108345) | Nur `composer.json`, `extra.typo3/cms.extension-key` explizit |
-| Site Sets | `Configuration/Sets/<Name>/` mit `config.yaml`, `settings.definitions.yaml` | Jede Extension liefert ein Set `butu/orbit-<name>` |
-| Middleware | `Configuration/RequestMiddlewares.php` | robots.txt bleibt Middleware |
-| Assets | Concatenation/Compression in 14.0 entfernt (Breaking #108055) | `f:asset.*`, bei Inline-Code `csp="1"` statt `useNonce` |
-| Event-Listener | Attribut `#[AsEventListener]` | Keine Registrierung in `Services.yaml` |
-| Sitemap | Core-Set `typo3/seo-sitemap` bringt `route-enhancers.yaml` mit | `orbit-seo` hängt von diesem Set ab, kein eigenes Routing |
+| `ext_emconf.php` | Deprecated since 14.2 (deprecation #108345) | Only `composer.json`, `extra.typo3/cms.extension-key` explicit |
+| Site sets | `Configuration/Sets/<Name>/` with `config.yaml`, `settings.definitions.yaml` | Every extension ships a set `butu/orbit-<name>` |
+| Middleware | `Configuration/RequestMiddlewares.php` | robots.txt stays a middleware |
+| Assets | Concatenation/compression removed in 14.0 (breaking #108055) | `f:asset.*`, for inline code `csp="1"` instead of `useNonce` |
+| Event listeners | Attribute `#[AsEventListener]` | No registration in `Services.yaml` |
+| Sitemap | Core set `typo3/seo-sitemap` ships `route-enhancers.yaml` | `orbit-seo` depends on this set, no own routing |
 
-**Inhalt der Metapakete:**
+**Content of the metapackages:**
 
 | `butu/orbit-live` | `butu/orbit-dev` |
 |---|---|
@@ -87,103 +87,103 @@ alles aus „Out of Scope (v1)“ der Umbrella-Spec.
 | `friendsoftypo3/content-blocks` | `friendsofphp/php-cs-fixer`, `typo3/coding-standards` |
 | `helhum/typo3-console`, `helhum/dotenv-connector` | `ssch/typo3-rector`, `a9f/typo3-fractor` |
 | `b13/permission-sets` | `phpunit/phpunit`, `typo3/testing-framework` |
-| `butu/clean-backend` (Produkt-Extension) | `deployer/deployer`, `webprofil/wp-quicklogin`, `webprofil/todos`, `typo3/cms-styleguide` |
+| `butu/clean-backend` (product extension) | `deployer/deployer`, `webprofil/wp-quicklogin`, `webprofil/todos`, `typo3/cms-styleguide` |
 
-`ichhabrecht/filefill` fehlt, weil 5.0.0 nur `^13.4` unterstützt. Regel: nur Werkzeuge, die praktisch jedes Projekt
-braucht, Constraints mit `^`. `orbit-live` und `orbit-dev` müssen in einem `composer require` installiert werden,
-sonst blockiert ein vorab gelocktes `symfony/string` 8 die Rector-Abhängigkeit.
+`ichhabrecht/filefill` is missing because 5.0.0 only supports `^13.4`. Rule: only tools that practically every project
+needs, constraints with `^`. `orbit-live` and `orbit-dev` must be installed in one `composer require`,
+otherwise a previously locked `symfony/string` 8 blocks the Rector dependency.
 
-**Namen:** Composer `butu/orbit-<name>`, Extension-Key `orbit_<name>`, Namespace `Butu\Orbit<Name>`, Settings-Präfix
-`orbit<Name>.`, Fluid-Namespace `orbit<name>`.
+**Names:** Composer `butu/orbit-<name>`, extension key `orbit_<name>`, namespace `Butu\Orbit<Name>`, settings prefix
+`orbit<Name>.`, Fluid namespace `orbit<name>`.
 
-**`orbit-seo`:** Projekte liefern Titel, Beschreibung, Bild und OG-Typ über `CollectPageMetaEvent` und das DTO
-`PageMeta`. Der Titel-Provider steht vor `seo` und `record`, aber nach `recordTitle`, damit `f:page.title` (z. B. auf
-der 404-Seite) gewinnt. Anker-Verschönerung ist standardmäßig aus (`orbitSeo.anchors.beautify`).
+**`orbit-seo`:** projects provide title, description, image and OG type via `CollectPageMetaEvent` and the DTO
+`PageMeta`. The title provider runs before `seo` and `record`, but after `recordTitle`, so that `f:page.title` (e.g. on
+the 404 page) wins. Anchor beautification is off by default (`orbitSeo.anchors.beautify`).
 
-**`orbit-multilingual`:** Gemerkte Sprache gewinnt vor Browser-Erkennung. Settings `orbitMultilingual.cookieName`
-(Default `orbit_lang`) und `orbitMultilingual.detection.enabled` (Default an). Der Sprachumschalter ist eine
-Fluid-Komponente, das Cookie setzt ein kleines ES-Modul per `f:asset.script`, ohne Inline-JavaScript.
+**`orbit-multilingual`:** the remembered language wins over browser detection. Settings `orbitMultilingual.cookieName`
+(default `orbit_lang`) and `orbitMultilingual.detection.enabled` (default on). The language switcher is a
+Fluid component; a small ES module sets the cookie via `f:asset.script`, without inline JavaScript.
 
-**Monorepo-Split:** `git subtree split` im Workflow statt `danharrin/monorepo-split-github-action`: die Action kopiert
-nur den aktuellen Stand und committet ihn (keine Ordner-Historie), `git subtree` erhält die Historie pro Paket und
-liefert stabile SHAs. Version: `0.1.0` für alle Pakete (SemVer, unter 1.0 Breaking Changes erlaubt).
+**Monorepo split:** `git subtree split` in the workflow instead of `danharrin/monorepo-split-github-action`: the action copies
+only the current state and commits it (no folder history); `git subtree` keeps the history per package and
+yields stable SHAs. Version: `0.1.0` for all packages (SemVer, breaking changes allowed below 1.0).
 
-## 6. Datenmodell & DTOs
+## 6. Data model & DTOs
 
-Keine eigenen Tabellen. `orbit-seo`: DTO `PageMeta` (title, description, image, type) als Ergebnis von
-`CollectPageMetaEvent`. `orbit-multilingual`: Domain-Logik `LanguagePreference` ohne Framework-Abhängigkeit.
+No own tables. `orbit-seo`: DTO `PageMeta` (title, description, image, type) as the result of
+`CollectPageMetaEvent`. `orbit-multilingual`: domain logic `LanguagePreference` without framework dependency.
 
-## 7. Umsetzungsplan in Inkrementen
+## 7. Implementation plan in increments
 
-Jedes Inkrement endet mit einem Mini-Smoke-Test. Beim ersten Runtime-Fehler stoppen und Ursache isolieren.
-Laufzeit-Smokes laufen in der Wegwerf-Sandbox `~/Projekte/t3-orbit-sandbox` (Path-Repos auf dieses Monorepo und die
-Produkt-Repos).
+Every increment ends with a mini smoke test. Stop at the first runtime error and isolate the cause.
+Runtime smokes run in the throwaway sandbox `~/Projekte/t3-orbit-sandbox` (path repos to this monorepo and the
+product repos).
 
-- [x] **P1 Monorepo-Gerüst**
-  - [x] `git init -b main`, LICENSE, README, Root-`composer.json` mit Path-Repository `packages/*`, `platform.php` 8.5
-  - [x] QA unter `Build/`: PHPStan `level: max` ohne Baseline, CS-Fixer, Rector, Fractor, PHPUnit Unit + Functional (SQLite)
-  - [x] `.github/workflows/ci.yml`: validate, audit, gitleaks, QA, Tests
-- [x] **P2 Metapakete** `orbit-live`, `orbit-dev` nach Tabelle in Abschnitt 5, `install-check.yml` (Push, PR, wöchentlich)
+- [x] **P1 Monorepo skeleton**
+  - [x] `git init -b main`, LICENSE, README, root `composer.json` with path repository `packages/*`, `platform.php` 8.5
+  - [x] QA under `Build/`: PHPStan `level: max` without baseline, CS-Fixer, Rector, Fractor, PHPUnit unit + functional (SQLite)
+  - [x] `.github/workflows/ci.yml`: validate, audit, gitleaks, QA, tests
+- [x] **P2 Metapackages** `orbit-live`, `orbit-dev` per the table in section 5, `install-check.yml` (push, PR, weekly)
 - [x] **P3 `orbit-seo`**
-  - [x] robots.txt-Middleware (Sitemap-URLs pro Sprache), 404-Handler mit `noindex`, OG/Twitter/JSON-LD, `CollectPageMetaEvent`
-  - [x] Seitentitel-Provider, Anker-Verschönerung (aus), Permission Set `seo.yaml`
-  - [x] Smoke: `/robots.txt`, `/sitemap.xml`, 404, Meta-Tags in der Sandbox
+  - [x] robots.txt middleware (sitemap URLs per language), 404 handler with `noindex`, OG/Twitter/JSON-LD, `CollectPageMetaEvent`
+  - [x] Page title provider, anchor beautification (off), permission set `seo.yaml`
+  - [x] Smoke: `/robots.txt`, `/sitemap.xml`, 404, meta tags in the sandbox
 - [x] **P4 `orbit-multilingual`**
-  - [x] Sprachumschalter als Fluid-Komponente mit `hreflang`, `lang`, `aria-current`
-  - [x] Gemerkte Sprachwahl per Cookie, Erkennung abschaltbar, Fehlerseiten ohne Erkennung, Permission Set `translator.yaml`
-  - [x] Smoke: DE/EN-Sandbox, Umschalten setzt Cookie, Startseite leitet beim nächsten Besuch korrekt
-- [x] **P5 Umbau auf zwei Welten**
-  - [x] `t3-*` in `orbit-*` umbenannt, `clean-backend` und `record-widgets` in eigene Repos ausgelagert
-  - [x] `orbit-live` verlangt `butu/clean-backend`, lokal und im Install-Check per Path-Repo aufgelöst
-- [x] **P6 Review-Befunde einarbeiten** (Review vom 15.12.2026: Anker mit Sprach-Overlay und `-<uid>`, Wiring-Tests, Cookie nur für Site-Sprachen, Cookie-Name validiert, README-Hinweise, `suggest`, CI-Concurrency)
-- [ ] **P7 Release** (erst wenn Benjamin zufrieden ist)
-  - [ ] GitHub-Repo `butu/orbit-packages` anlegen, erster Commit, CI und Install-Check grün auf GitHub
-  - [x] `.github/workflows/split.yml` (Push auf `main` und Tags, Historie per `git subtree split`, Secret `SPLIT_TOKEN`)
-  - [ ] Schreibgeschützte Repos `butu/orbit-<name>` anlegen, Secret `SPLIT_TOKEN` setzen, erster Split grün (macht Benjamin)
-  - [x] Beitragsweg: `CONTRIBUTING.md`, PR- und Issue-Vorlagen im Monorepo. In den Split-Repos README-Hinweis und Workflow `close-pull-request.yml`, der eingehende PRs mit Verweis aufs Monorepo schließt. `support.issues`, `support.source` und `homepage` jedes Pakets zeigen aufs Monorepo
-  - [ ] Issues in den Split-Repos abschalten (GitHub-Einstellung, macht Benjamin)
-  - [x] `CHANGELOG.md` mit 0.1.0, `orbit-live` verlangt `butu/clean-backend ^0.1`
-  - [ ] Packagist-Registrierung der vier Pakete (macht Benjamin), Tag `0.1.0`, `renovate.json`
-  - [x] Path-Repo und zweiter Checkout im Install-Check entfernt; erst pushen, wenn `butu/clean-backend` 0.1.0 auf Packagist liegt
-  - [ ] Smoke: `composer require butu/orbit-live butu/orbit-dev` in einem leeren Ordner ohne `repositories`-Eintrag
-- [ ] **P8 astrob2.at umstellen** (nach Release)
-  - [ ] `webprofil/*` und lokale Pakete durch `butu/orbit-*`, `butu/clean-backend`, `butu/record-widgets` ersetzen, lokales `packages/record_widgets` und SEO-/Sprach-Code aus `packages/astrob2` entfernen
-  - [ ] Smoke: astrob2.at lokal ohne Fehler, Dashboard-Widget, Backend-Branding, SEO und Sprachwahl wie vorher
+  - [x] Language switcher as a Fluid component with `hreflang`, `lang`, `aria-current`
+  - [x] Remembered language choice via cookie, detection can be switched off, error pages without detection, permission set `translator.yaml`
+  - [x] Smoke: DE/EN sandbox, switching sets the cookie, the home page redirects correctly on the next visit
+- [x] **P5 Restructuring into two worlds**
+  - [x] `t3-*` renamed to `orbit-*`, `clean-backend` and `record-widgets` moved into their own repos
+  - [x] `orbit-live` requires `butu/clean-backend`, resolved locally and in the install check via path repo
+- [x] **P6 Incorporate review findings** (review of 2026-12-15: anchors with language overlay and `-<uid>`, wiring tests, cookie only for site languages, cookie name validated, README notes, `suggest`, CI concurrency)
+- [ ] **P7 Release** (only once Benjamin is satisfied)
+  - [ ] Create GitHub repo `butu/orbit-packages`, first commit, CI and install check green on GitHub
+  - [x] `.github/workflows/split.yml` (push to `main` and tags, history via `git subtree split`, secret `SPLIT_TOKEN`)
+  - [ ] Create read-only repos `butu/orbit-<name>`, set secret `SPLIT_TOKEN`, first split green (Benjamin does this)
+  - [x] Contribution path: `CONTRIBUTING.md`, PR and issue templates in the monorepo. In the split repos a README note and workflow `close-pull-request.yml`, which closes incoming PRs with a pointer to the monorepo. `support.issues`, `support.source` and `homepage` of every package point to the monorepo
+  - [ ] Disable issues in the split repos (GitHub setting, Benjamin does this)
+  - [x] `CHANGELOG.md` with 0.1.0, `orbit-live` requires `butu/clean-backend ^0.1`
+  - [ ] Packagist registration of the four packages (Benjamin does this), tag `0.1.0`, `renovate.json`
+  - [x] Path repo and second checkout removed from the install check; push only once `butu/clean-backend` 0.1.0 is on Packagist
+  - [ ] Smoke: `composer require butu/orbit-live butu/orbit-dev` in an empty folder without a `repositories` entry
+- [ ] **P8 Migrate astrob2.at** (after release)
+  - [ ] Replace `webprofil/*` and local packages with `butu/orbit-*`, `butu/clean-backend`, `butu/record-widgets`, remove local `packages/record_widgets` and SEO/language code from `packages/astrob2`
+  - [ ] Smoke: astrob2.at locally without errors, dashboard widget, backend branding, SEO and language choice as before
 
-**DI/Controller-Gate:** Nach jeder Änderung an Middleware, Event-Listenern oder DI: `ddev typo3 cache:flush`,
-betroffene Route aufrufen, `var/log/` nur auf neue Einträge seit Teststart prüfen.
+**DI/controller gate:** after every change to middleware, event listeners or DI: `ddev typo3 cache:flush`,
+request the affected route, check `var/log/` only for new entries since the test started.
 
-## 8. Risiken + Gegenmaßnahmen
+## 8. Risks + mitigations
 
 | Risk | Trigger | Validation | Mitigation |
 |---|---|---|---|
-| Metapaket blockiert Installation | Teilpaket unterstützt neue TYPO3-Version nicht | Install-Check-Job | Paket weglassen, im README notieren (bei `filefill` schon so) |
-| Split-Action schreibt falsch oder gar nicht | Token-Rechte, Repo-Namen | Test-Tag `0.0.1` | Erst mit einem Paket testen |
-| `language-detection` ändert API | Major-Update über Renovate | Functional-Test `LanguageDetectionWiringTest` | Constraint `^6.1` |
-| `orbit-live` nicht installierbar, solange `clean-backend` fehlt | Packagist-Release in falscher Reihenfolge | Install-Check | Erst `clean-backend` releasen, dann Orbit |
-| Umbenennung bricht astrob2.at | Namespace- oder Extension-Key-Wechsel | Smoke P8 | DB-Snapshot vorher |
+| Metapackage blocks installation | A sub-package does not support a new TYPO3 version | Install check job | Leave the package out, note it in the README (already done for `filefill`) |
+| Split action writes wrongly or not at all | Token permissions, repo names | Test tag `0.0.1` | Test with one package first |
+| `language-detection` changes its API | Major update via Renovate | Functional test `LanguageDetectionWiringTest` | Constraint `^6.1` |
+| `orbit-live` not installable while `clean-backend` is missing | Packagist releases in the wrong order | Install check | Release `clean-backend` first, then Orbit |
+| Renaming breaks astrob2.at | Namespace or extension key change | Smoke P8 | DB snapshot beforehand |
 
-## 9. QA/Validierung
+## 9. QA/validation
 
-`composer validate --strict`, `composer qa` und `composer test` grün, Install-Check grün, Sandbox-Smokes pro
-Extension, keine neuen `CRITICAL`, `TypeError`, `RouteNotFound` oder `ServiceNotFound` im Log.
+`composer validate --strict`, `composer qa` and `composer test` green, install check green, sandbox smokes per
+extension, no new `CRITICAL`, `TypeError`, `RouteNotFound` or `ServiceNotFound` in the log.
 
-## 10. Akzeptanzkriterien
+## 10. Acceptance criteria
 
-- [ ] Alle vier Pakete auf Packagist unter `butu/`, ohne `repositories`-Eintrag installierbar
-- [ ] `butu/orbit-live` + `butu/orbit-dev` ergeben auf TYPO3 14.3 und PHP 8.5 eine lauffähige Installation
-- [ ] Jede Extension hat Site Set, README und, wo sinnvoll, Permission Set, keine `ext_emconf.php`
-- [ ] CI prüft QA, Tests, Secrets, Audit und Installierbarkeit, alles grün
-- [ ] astrob2.at läuft mit den neuen Paketen
+- [ ] All four packages on Packagist under `butu/`, installable without a `repositories` entry
+- [ ] `butu/orbit-live` + `butu/orbit-dev` yield a working installation on TYPO3 14.3 and PHP 8.5
+- [ ] Every extension has a site set, README and, where useful, a permission set, no `ext_emconf.php`
+- [ ] CI checks QA, tests, secrets, audit and installability, all green
+- [ ] astrob2.at runs with the new packages
 
-## 11. Handoff an Builder
+## 11. Handoff to builder
 
-Builder: `coder`. P6 → P7 → P8. Abbruch bei nicht installierbarem Metapaket-Bestandteil (weglassen, README),
-bei fehlschlagender Split-Action (an Benjamin melden), beim ersten Runtime-Fehler (Ursache isolieren). Packagist,
-Token und GitHub-Repos legt Benjamin an.
+Builder: `coder`. P6 → P7 → P8. Abort if a metapackage component cannot be installed (leave it out, README),
+if the split action fails (report to Benjamin), at the first runtime error (isolate the cause). Benjamin creates
+Packagist, token and GitHub repos.
 
-## 12. Cleanup-Plan
+## 12. Cleanup plan
 
-- [ ] Sandbox `~/Projekte/t3-orbit-sandbox` nach P8 löschen (nach Rückfrage)
-- [ ] `grep -rni "t3-orbit\|butu/t3-\|astrob2" packages/ Build/ .github/ README.md` ohne Treffer
-- [ ] Keine ungenutzten Klassen oder Konfigurationsreste aus astrob2.at in den Paketen
+- [ ] Delete the sandbox `~/Projekte/t3-orbit-sandbox` after P8 (after asking)
+- [ ] `grep -rni "t3-orbit\|butu/t3-\|astrob2" packages/ Build/ .github/ README.md` without hits
+- [ ] No unused classes or configuration leftovers from astrob2.at in the packages
